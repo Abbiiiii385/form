@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9DNKRMS');</script>
+<!-- End Google Tag Manager -->
+</script>
+<!-- End GTM -->
+
+<meta charset="UTF-8">
+<title>Contact Form</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f6f8;
+}
+
+header, footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.container {
+  width: 400px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+button {
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#message {
+  margin-top: 15px;
+  font-weight: bold;
+  color: green;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9DNKRMS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header>
+  <h1>📋 Contact Us</h1>
+</header>
+
+<div class="container">
+
+  <form id="contactForm">
+
+    <input type="text" id="name" placeholder="Full Name" required>
+
+    <input type="email" id="email" placeholder="Email" required>
+
+    <input type="tel" id="phone" placeholder="Phone Number">
+
+    <select id="gender">
+      <option value="">Select Gender</option>
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+
+    <textarea id="messageField" placeholder="Your Message"></textarea>
+
+    <button type="submit">Submit</button>
+
+  </form>
+
+  <div id="message"></div>
+
+</div>
+
+<footer>
+  <p>© 2026 My Website</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+  e.preventDefault(); // stop reload
+
+  var name = document.getElementById("name").value;
+  var email = document.getElementById("email").value;
+
+  // show message
+  document.getElementById("message").innerText =
+    "✅ Form submitted by " + name;
+
+  // send to GTM
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push({
+    event: "form_submit",
+    user_name: name,
+    user_email: email,
+    page_url: window.location.href
+  });
+
+});
+</script>
+
+</body>
+</html>
